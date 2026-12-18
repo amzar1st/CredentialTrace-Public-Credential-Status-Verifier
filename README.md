@@ -41,6 +41,10 @@ The deploying account is the registrar; no external wallet connection is require
 
 Returned records are canonical JSON strings for simple Studio integration. Findings include exact config version, timestamp, TTL bound, requesting address, adjudication reason, source URLs, status/date/quote plus quote SHA-256, predecessor and challenge reason. Callers must check `fresh` as well as `status`. Verify/challenge use optimistic config/revision guards and a 60-second same-config cooldown. They never overwrite history.
 
+## Live Studionet demo
+
+**Deployed and verified** on December 18, 2026, using the built-in Studio test account. [Open CredentialTrace in GenLayer Explorer](https://explorer-studio.genlayer.com/address/0xD8B98E9Baefc7A4bA5f0FD2e2c84f03A1f0429Eb). The registration, initial verification, code correction and successful challenge finalized, and finalized reads confirmed the initial and latest revisions. The observations use two commit-pinned synthetic public sources. [Review deployment evidence, immutable source versions, transaction receipts and limitations](docs/deployment-evidence.md).
+
 ## Run locally
 
 ```sh

@@ -17,4 +17,4 @@ The expected credential key is computed by `python -c 'import hashlib,json; prin
 
 ## Deployment evidence
 
-Live deployment and smoke-test evidence is pending until verifiable contract/transaction links exist. No address or explorer link has been fabricated.
+A real Studionet deployment was finalized on December 18, 2026. See [verified deployment evidence](deployment-evidence.md) for the public contract address, immutable source commits, transaction links, initial consensus rejection, successful code upgrade and finalized challenge/read results.
