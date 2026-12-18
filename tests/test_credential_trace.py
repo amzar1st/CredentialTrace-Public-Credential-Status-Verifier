@@ -251,6 +251,17 @@ class Consensus(unittest.TestCase):
         self.assertEqual(render.call_count, 4)
         self.assertEqual(prompt.call_count, 6)
 
+    def test_short_quote_does_not_require_issuer_repeated(self):
+        page = 'Demo Issuer | DEMO-001 ACTIVE 2027-12-31'
+        def extract_or_audit(prompt, **kwargs):
+            if 'Audit only' in prompt:
+                self.assertIn('need NOT repeat the issuer name', prompt)
+                return {'supported': True}
+            return fact(quote='DEMO-001 ACTIVE 2027-12-31')
+        with patch.object(gl.nondet.web, 'render', return_value=page), patch.object(gl.nondet, 'exec_prompt', side_effect=extract_or_audit):
+            result = ct._observe('Demo Issuer', IDENT, URLS)
+        self.assertEqual(result, pair())
+
     def test_consensus_rejects_status_disagreement(self):
         with patch.object(gl.nondet.web, 'render', return_value='DEMO-001 ACTIVE 2027-12-31 DEMO-001 REVOKED 2027-12-31'), patch.object(gl.nondet, 'exec_prompt', side_effect=[fact(), fact(), fact('REVOKED'), fact()]):
             with self.assertRaises(RuntimeError):

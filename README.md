@@ -48,7 +48,7 @@ python -m unittest discover -s tests -v
 python -m py_compile contracts/credential_trace.py
 ```
 
-The 42 unit tests exercise the actual contract's deterministic rules and state workflow, plus simulated leader/validator replay. A minimal mocked GenVM SDK is used; these are not live network integration tests. See [design and security boundaries](docs/design.md) and [Studio deployment walkthrough](docs/studio.md).
+The 43 unit tests exercise the actual contract's deterministic rules and state workflow, plus simulated leader/validator replay. A minimal mocked GenVM SDK is used; these are not live network integration tests. See [design and security boundaries](docs/design.md) and [Studio deployment walkthrough](docs/studio.md).
 
 ## Repository layout
 
