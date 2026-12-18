@@ -1,0 +1,2 @@
+CredentialTrace Demo Issuer — synthetic test fixture, not a real credential issuer.
+Status registry record: CT-DEMO-001 | Current status: ACTIVE | Expiration date: 2030-12-31
